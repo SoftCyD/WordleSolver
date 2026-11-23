@@ -76,7 +76,7 @@ if __name__ == '__main__':
 
     lang = input('ENTREZ : ' + ', '.join(lwd) +  ' :')
     if lang == '':
-        lang = 'fr6'
+        lang = 'fr6s'
 
     list_words = open_words('resources/words_' + lang + '.txt')
     print(f'Chargement du fichier {lang} :  {str(len(list_words))} mots disponibles')
@@ -91,10 +91,12 @@ if __name__ == '__main__':
             word = propositions.pop(0)
         else:
             word = propose_word(list_words, alea=first_round)
-        result = input('Proposez le mot \'' + word + '\' -> résultat = ')
-        for res_letter in result:
-            if res_letter != '.':
-                keep_these_letters.add(res_letter.lower())
+        try:
+            result = input('Proposez le mot \'' + word + '\' -> résultat = ')
+        except KeyboardInterrupt:
+            print('\nBye Bye')
+            exit()
+        keep_these_letters.update([res_letter.lower() for res_letter in result if res_letter != '. '])
         list_words = filter_word(list_words, word, result, keep_these_letters)
         print('Il reste ' + str(len(list_words)) + ' mots disponibles')
         if 1 < len(list_words) <= 5:
