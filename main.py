@@ -101,4 +101,6 @@ if __name__ == '__main__':
         print('Il reste ' + str(len(list_words)) + ' mots disponibles')
         if 1 < len(list_words) <= 5:
             print(', '.join(list_words))
+            print("A vous de choisir... bonne chance !")
+            exit()
         first_round = False
